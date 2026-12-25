@@ -4,13 +4,13 @@
 IT needed visibility into OneNote usage across a large Microsoft 365 tenant. There was no simple administrative view that answered where notebooks existed, who owned them, and which user or SharePoint locations could actually be enumerated through Microsoft Graph.
 
 ## Approach
-The audit attempted discovery across hundreds of users and SharePoint locations. Microsoft Graph returned several materially different failure modes: access denied, users without retrievable OneDrive sites, and the OneNote API's large-library limitation when a document library contained more than 5,000 OneNote objects.
+The audit attempted discovery across hundreds of users and SharePoint locations. Microsoft Graph returned several different failure modes: access denied, users without retrievable OneDrive sites, and the OneNote API's large-library limitation when a document library contained more than 5,000 OneNote objects.
 
 ## Solution
 The audit was designed as a fault-tolerant discovery job. It enumerates targets, queries the OneNote Graph endpoints, records notebooks that can be resolved, and writes failures to a separate error report so one inaccessible account or site does not stop the tenant-wide run. The notebook, summary, and error exports are separate, and partial results are preserved when Graph cannot enumerate every location.
 
 ## Result
-The production run discovered about 230 notebooks, resolved about 130 packages, left about 100 unresolved, and recorded about 540 errors while still completing and producing notebook, progress, error, and transcript outputs. The errors documented the boundaries of Graph/OneNote visibility across the tenant.
+The production run discovered about 230 notebooks, resolved about 130 packages, left about 100 unresolved, and recorded about 540 errors while still completing and producing notebook, progress, error, and transcript outputs. The errors showed what Graph/OneNote could not see across the tenant.
 
 ## Script
 

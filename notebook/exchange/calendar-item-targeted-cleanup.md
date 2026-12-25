@@ -4,7 +4,7 @@
 An externally organized meeting had been canceled, but a forwarded copy remained on internal calendars. A normal cancellation path was no longer reliable, and deleting calendar items tenant-wide based only on a subject line would have been too risky.
 
 ## Fix
-The working approach was split into two stages: first perform read-only discovery and export candidate events for review; then delete only rows explicitly approved. Before deletion, verify multiple event attributes rather than trusting a single field.
+The working approach was split into two stages: first perform read-only discovery and export candidate events for review; then delete only rows explicitly approved. Before deletion, verify multiple event attributes.
 
 The matching model used the mailbox, organizer/sender, subject, start and end time, and the calendar/ICS identifier so that a similarly named legitimate meeting would not be removed accidentally.
 

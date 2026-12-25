@@ -32,7 +32,7 @@ The output includes a `SuggestedPhone` field. The script changes nothing in Team
 
 ## Result
 
-The audit's merge log showed which users required corrections, which values were filled from the authoritative source, and which records already matched. This converted a messy telephony-data cleanup into a reviewable change set.
+The audit's merge log showed which users required corrections, which values were filled from the authoritative source, and which records already matched.
 
 ## Script
 

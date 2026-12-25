@@ -10,7 +10,7 @@ We first enumerated recycle-bin metadata and filtered the candidates by director
 The final workflow imports a reviewed CSV containing recycle-bin GUIDs and calls `/_api/site/RecycleBin/GetById('<id>')/Restore()` for each item through `Invoke-PnPSPRestMethod`. Each restore is wrapped in exception handling, and progress is displayed per item. Existing-file conflicts and invalid restore candidates are surfaced.
 
 ## Result
-The process converted a potentially enormous manual recovery task into a controlled bulk-restoration workflow and exposed collisions where a file already existed at the original path.
+The process replaced manual recovery of thousands of items with a controlled bulk restore and exposed collisions where a file already existed at the original path.
 
 ## Script
 

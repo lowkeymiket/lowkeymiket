@@ -2,11 +2,11 @@
 
 ## Problem
 
-A user could receive mail but outbound external messages failed with `554 5.4.14 Hop count exceeded`, and other outbound and forwarded mail intermittently behaved incorrectly. The environment routed messages through Microsoft 365 and Exclaimer Cloud for signature processing, so the visible NDR alone could not identify where the path went wrong. Troubleshooting required proving the actual SMTP path rather than assuming Exchange Online was the only transport hop.
+A user could receive mail but outbound external messages failed with `554 5.4.14 Hop count exceeded`, and other outbound and forwarded mail intermittently behaved incorrectly. The environment routed messages through Microsoft 365 and Exclaimer Cloud for signature processing, so the visible NDR alone could not identify where the path went wrong. Troubleshooting required proving the actual SMTP path.
 
 ## Approach
 
-Full RFC message headers were the evidence source: `Received`, `Authentication-Results`, and Exclaimer-specific processing headers. The production headers show Exchange Online handing an outbound message to Exclaimer, Exclaimer processing it, and the message returning to Microsoft 365 protection. SPF and DMARC passed in the captured example, which separated authentication health from transport-routing health: the problem class was connector and routing behavior, not authentication.
+Full RFC message headers were the evidence source: `Received`, `Authentication-Results`, and Exclaimer-specific processing headers. The production headers show Exchange Online handing an outbound message to Exclaimer, Exclaimer processing it, and the message returning to Microsoft 365 protection. SPF and DMARC passed in the captured example, so the problem class was connector and routing behavior, not authentication.
 
 The troubleshooting method mapped the transport chain hop by hop, correlated sender IPs and HELO values, and identified Exclaimer processing markers to establish where a routing loop or connector mismatch could occur.
 

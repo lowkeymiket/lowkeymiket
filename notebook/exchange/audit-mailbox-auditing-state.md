@@ -1,7 +1,7 @@
 # Tenant Mailbox Auditing Review
 
 ## Task
-We needed to verify that mailbox activity would be available for security investigations and administrative review across the tenant, rather than discovering after an incident that individual mailboxes were not in the expected auditing state.
+We needed to verify that mailbox activity would be available for security investigations and administrative review across the tenant.
 
 ## Solution
 Enumerate every Exchange Online mailbox, shared and resource mailboxes included, and export its mailbox type and auditing state to CSV. This provides a reviewable baseline before any remediation is performed.

@@ -1,7 +1,7 @@
 # Distribution List Last-Used Audit
 
 ## Task
-The tenant had accumulated a large number of distribution lists and the business needed a defensible way to decide which could be retired. Creation date and membership did not answer the important question: had the address actually received mail recently?
+The tenant had accumulated a large number of distribution lists and the business needed a defensible way to decide which could be retired. Creation date and membership did not show whether the address had actually received mail recently.
 
 ## Approach
 The workflow enumerated Exchange Online distribution groups and queried `Get-MessageTraceV2` for each address. The production run progressed through named lists and then repeatedly hit Exchange Online's "recent queries have surpassed the permitted limit" response.
@@ -10,7 +10,7 @@ The workflow enumerated Exchange Online distribution groups and queried `Get-Mes
 The script enumerates distribution groups, applies configurable naming exclusions that protect known classes of lists from review, breaks the lookback period into smaller trace windows, retries likely throttling responses with exponential backoff, records the newest observed message date and the number of messages returned during the audit window, and exports a review CSV with a blank `ReviewDecision` column, which keeps human approval separate from discovery. Per-group errors are recorded without aborting the entire tenant audit.
 
 ## Result
-The run produced the basis for a Keep/Delete business review and exposed a real tenant-scale constraint: a straightforward loop of `Get-MessageTraceV2` calls can exceed service query limits. The script's date-range chunking and backoff come from that lesson.
+The run produced the basis for a Keep/Delete business review and exposed a tenant-scale constraint: a straightforward loop of `Get-MessageTraceV2` calls can exceed service query limits. The script's date-range chunking and backoff come from that lesson.
 
 ## Script
 If you have a similar task, here is a script you can try. It is read-only discovery and never deletes groups.

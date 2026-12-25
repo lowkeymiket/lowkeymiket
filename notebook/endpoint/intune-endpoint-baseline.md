@@ -4,7 +4,7 @@
 A consistent Windows baseline covering identity, security, application deployment, user-data protection, and update/compliance behavior.
 
 ## How it works
-The key design goal was to make the **desired endpoint state declarative**. A newly provisioned or replaced machine should converge toward the same baseline instead of being configured from technician memory.
+The key design goal was to make the desired endpoint state declarative. A newly provisioned or replaced machine should converge toward the same baseline instead of being configured from technician memory.
 
 The cloud-managed workstation model included:
 

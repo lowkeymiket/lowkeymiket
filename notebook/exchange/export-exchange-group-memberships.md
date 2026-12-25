@@ -1,7 +1,7 @@
 # Exchange Group Membership Export
 
 ## Task
-Administrative reviews and migration planning required a single export of who belonged to Exchange-backed groups. The challenge was that Microsoft 365 Groups and traditional distribution/mail-enabled security groups use different Exchange Online cmdlets and return different object shapes.
+Administrative reviews and migration planning required a single export of who belonged to Exchange-backed groups. Microsoft 365 Groups and traditional distribution/mail-enabled security groups use different Exchange Online cmdlets and return different object shapes.
 
 ## Solution
 Enumerate traditional Exchange distribution groups with `Get-DistributionGroup` / `Get-DistributionGroupMember`, enumerate Microsoft 365 Groups with `Get-UnifiedGroup` / `Get-UnifiedGroupLinks`, normalize the results, and export one CSV suitable for migration review or access auditing.

@@ -7,7 +7,7 @@ A mailbox/object discrepancy needed deeper troubleshooting than the admin center
 Connect to Exchange Online, retrieve the target mailbox, export every returned property to CSV, and print the full object for immediate inspection.
 
 ## Gotchas
-First confirm the Exchange Online cmdlets are actually loaded, then determine whether the target resolves as an Exchange mailbox. A missing cmdlet and a missing Exchange recipient are different failures and should not be treated as the same problem.
+First confirm the Exchange Online cmdlets are actually loaded, then determine whether the target resolves as an Exchange mailbox. A missing cmdlet and a missing Exchange recipient are different failures.
 
 ## Script
 If you have a similar problem, here is a script you can try. It is read-only and takes the mailbox identity and destination path as parameters.

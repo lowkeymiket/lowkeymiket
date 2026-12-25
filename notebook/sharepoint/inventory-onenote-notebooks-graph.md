@@ -20,11 +20,11 @@ Every request goes through one function with `-Method GET` hard-coded and is log
 ## Gotchas
 - **`Connect-Graph` is an alias.** The Graph authentication module exports it for `Connect-MgGraph`, and an alias beats a function of the same name. A helper called `Connect-Graph` silently never ran, so its settings were never applied.
 - **Hidden SDK retries.** The SDK's default `MaxRetry` of 3 retries each 429 itself (3, 6 and 12 seconds), then throws "Too many retries performed" with status 0: a 21-second stall the script cannot see. `Set-MgRequestContext -MaxRetry 0` surfaces the 429 in under a second, so the script's own back-off runs.
-- **A disabled account locks its OneDrive.** When a user's account is disabled at offboarding, SharePoint puts their OneDrive into a locked state and every app-only call to it returns HTTP 423. The notebooks are still there; the crawler cannot read them until the site is unlocked, so they are reported as a known gap rather than silently dropped.
+- **A disabled account locks its OneDrive.** When a user's account is disabled at offboarding, SharePoint puts their OneDrive into a locked state and every app-only call to it returns HTTP 423. The notebooks are still there; the crawler cannot read them until the site is unlocked, so they are reported as a known gap.
 - **Search follows the index.** A brand-new notebook can be missed. A 404 while climbing is a stale index entry, not an error.
 
 ## Result
-The crawl covered about a thousand sites and found about a thousand notebooks in a handful of eight-minute passes and a few thousand requests, all of them GETs. Nearly nine in ten notebooks lived in personal OneDrives, not team sites, and roughly a third had been active in the last year, which turned "every notebook" into a list short enough to review with owners. Several dozen locked OneDrives, all belonging to disabled accounts, were reported as a known gap instead of vanishing from the totals.
+The crawl covered about a thousand sites and found about a thousand notebooks in a handful of eight-minute passes and a few thousand requests, all of them GETs. Nearly nine in ten notebooks lived in personal OneDrives, not team sites, and roughly a third had been active in the last year, which turned "every notebook" into a list short enough to review with owners. Several dozen locked OneDrives, all belonging to disabled accounts, were reported as a known gap.
 
 ## Script
 

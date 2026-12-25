@@ -18,7 +18,7 @@ Gotenberg's LibreOffice-only image wraps LibreOffice in an HTTP API (`POST /form
 - **Name the upload `.docx`.** LibreOffice picks its importer by extension.
 
 ## Result
-On a NAS the container used about 6 MB idle and about 100 MB after a conversion, against its 768 MB limit, and a first conversion took about 2 seconds cold. A Word-built resume converts to two pages in Roboto, matching the Word rendering. A converter that is down, slow or wrong costs fidelity, never availability.
+On a NAS the container used about 6 MB idle and about 100 MB after a conversion, against its 768 MB limit, and a first conversion took about 2 seconds cold. A Word-built resume converts to two pages in Roboto, matching the Word rendering. A down, slow or wrong converter lowers fidelity; the app stays available.
 
 ## Script
 If you have a similar problem, here is a script you can try. The script reads only the `.docx` you name and writes only the PDF at `-OutPath`. The sidecar publishes no ports, so run it from inside that network or against a throwaway copy.

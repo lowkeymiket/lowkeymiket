@@ -13,4 +13,4 @@ Separate cleanup automation removed migration agents and legacy applications aft
 User-facing cutover documentation was written before deployment. Outlook and OneDrive process state was handled during the transition, and existing OneDrive folders were reused.
 
 ## Result
-Mail, OneDrive data, licensing, endpoint state, and user access moved to the target tenant together. Devices that were offline during the deployment window completed the cutover after reconnecting instead of being missed.
+Mail, OneDrive data, licensing, endpoint state, and user access moved to the target tenant together. Devices that were offline during the deployment window completed the cutover after reconnecting.

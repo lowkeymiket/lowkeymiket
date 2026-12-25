@@ -1,7 +1,7 @@
 # Migrate the Level Agent Between RMM Tenants (Windows)
 
 ## Task
-A tenant-to-tenant migration involved consolidating four separate Level RMM tenants. Every endpoint had to leave its old RMM tenant and enroll in the new one, but the only remote channel available to run the swap was the old tenant's own Level terminal. That creates a chicken-and-egg problem: the script has to survive the uninstall of the very agent that delivered it.
+A tenant-to-tenant migration involved consolidating four separate Level RMM tenants. Every endpoint had to leave its old RMM tenant and enroll in the new one, but the only remote channel available to run the swap was the old tenant's own Level terminal. That means the script has to survive the uninstall of the agent that delivered it.
 
 ## Solution
 The wrapper writes the migration script to disk through the RMM terminal, then launches it as a detached hidden PowerShell process. The detached script keeps running after the old agent and its terminal session are gone:
